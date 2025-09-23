@@ -59,6 +59,7 @@ export const AuthProvider = ({ children }) => {
         await SecureStore.setItemAsync('userData', JSON.stringify(userData));
         setUser(userData);
         
+        
         return { success: true, user: userData };
       }
     } catch (error) {
@@ -90,6 +91,7 @@ export const AuthProvider = ({ children }) => {
         await SecureStore.setItemAsync('userData', JSON.stringify(userData));
         setUser(userData);
         
+        
         return { success: true, user: userData };
       }
     } catch (error) {
@@ -102,6 +104,7 @@ export const AuthProvider = ({ children }) => {
       setIsLoading(false);
     }
   };
+
 
   const logout = async () => {
     try {

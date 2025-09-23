@@ -19,12 +19,23 @@ const OrderDetailScreen = ({ route, navigation }) => {
   const [codAmount, setCodAmount] = useState('');
   const [submittingCOD, setSubmittingCOD] = useState(false);
 
-  const statusOptions = [
-    { value: 'confirmed', label: 'Confirmed', icon: 'checkmark-circle-outline' },
-    { value: 'preparing', label: 'Preparing', icon: 'restaurant-outline' },
-    { value: 'out_for_delivery', label: 'Out for Delivery', icon: 'bicycle-outline' },
-    { value: 'delivered', label: 'Delivered', icon: 'checkmark-done-outline' },
-  ];
+  const getStatusOptions = () => {
+    if (currentOrder.delivery_type === 'takeaway') {
+      return [
+        { value: 'confirmed', label: 'Confirmed', icon: 'checkmark-circle-outline' },
+        { value: 'preparing', label: 'Preparing', icon: 'restaurant-outline' },
+        { value: 'ready_for_pickup', label: 'Ready for Pickup', icon: 'restaurant-outline' },
+        { value: 'delivered', label: 'Picked Up', icon: 'checkmark-done-outline' },
+      ];
+    } else {
+      return [
+        { value: 'confirmed', label: 'Confirmed', icon: 'checkmark-circle-outline' },
+        { value: 'preparing', label: 'Preparing', icon: 'restaurant-outline' },
+        { value: 'out_for_delivery', label: 'Out for Delivery', icon: 'bicycle-outline' },
+        { value: 'delivered', label: 'Delivered', icon: 'checkmark-done-outline' },
+      ];
+    }
+  };
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -34,6 +45,8 @@ const OrderDetailScreen = ({ route, navigation }) => {
         return '#9C27B0';
       case 'out_for_delivery':
         return '#FF5722';
+      case 'ready_for_pickup':
+        return '#FF9800';
       case 'delivered':
         return '#4CAF50';
       default:
@@ -86,7 +99,7 @@ const OrderDetailScreen = ({ route, navigation }) => {
       Toast.show({
         type: 'error',
         text1: 'Amount Mismatch',
-        text2: `Expected: $${(expectedAmount || 0).toFixed(2)}, Entered: $${(amount || 0).toFixed(2)}`,
+        text2: `Expected: ₹${(expectedAmount || 0).toFixed(2)}, Entered: ₹${(amount || 0).toFixed(2)}`,
       });
       return;
     }
@@ -103,7 +116,7 @@ const OrderDetailScreen = ({ route, navigation }) => {
       Toast.show({
         type: 'success',
         text1: 'COD Collected!',
-        text2: `$${(amount || 0).toFixed(2)} collected successfully`,
+        text2: `₹${(amount || 0).toFixed(2)} collected successfully`,
       });
       
       setCodAmount('');
@@ -139,7 +152,7 @@ const OrderDetailScreen = ({ route, navigation }) => {
         Toast.show({
           type: 'success',
           text1: 'COD Submitted!',
-          text2: `$${(currentOrder.cod_amount_collected || 0).toFixed(2)} submitted successfully`,
+          text2: `₹${(currentOrder.cod_amount_collected || 0).toFixed(2)} submitted successfully`,
         });
       } catch (error) {
         console.error('Error submitting COD:', error);
@@ -183,7 +196,9 @@ const OrderDetailScreen = ({ route, navigation }) => {
         {/* Customer Information */}
         <Card style={styles.card}>
           <Card.Content>
-            <Title style={styles.cardTitle}>Customer Information</Title>
+            <Title style={styles.cardTitle}>
+              {currentOrder.delivery_type === 'takeaway' ? 'Customer & Pickup Information' : 'Customer Information'}
+            </Title>
             <View style={styles.infoRow}>
               <Ionicons name="person-outline" size={20} color="#666" />
               <Text style={styles.infoText}>{currentOrder.customer_name}</Text>
@@ -192,10 +207,17 @@ const OrderDetailScreen = ({ route, navigation }) => {
               <Ionicons name="call-outline" size={20} color="#666" />
               <Text style={styles.infoText}>{currentOrder.customer_phone}</Text>
             </View>
-            <View style={styles.infoRow}>
-              <Ionicons name="location-outline" size={20} color="#666" />
-              <Text style={styles.infoText}>{currentOrder.address}</Text>
-            </View>
+            {currentOrder.delivery_type === 'takeaway' ? (
+              <View style={styles.infoRow}>
+                <Ionicons name="restaurant-outline" size={20} color="#666" />
+                <Text style={styles.infoText}>Customer will pick up from restaurant</Text>
+              </View>
+            ) : (
+              <View style={styles.infoRow}>
+                <Ionicons name="location-outline" size={20} color="#666" />
+                <Text style={styles.infoText}>{currentOrder.address}</Text>
+              </View>
+            )}
           </Card.Content>
         </Card>
 
@@ -217,6 +239,16 @@ const OrderDetailScreen = ({ route, navigation }) => {
                 Payment: {(currentOrder.payment_method || 'cod').toUpperCase()} • {(currentOrder.payment_status || 'pending').toUpperCase()}
               </Text>
             </View>
+            <View style={styles.infoRow}>
+              <Ionicons 
+                name={currentOrder.delivery_type === 'takeaway' ? 'restaurant-outline' : 'bicycle-outline'} 
+                size={20} 
+                color="#666" 
+              />
+              <Text style={styles.infoText}>
+                Type: {(currentOrder.delivery_type || 'delivery').replace('_', ' ').toUpperCase()}
+              </Text>
+            </View>
           </Card.Content>
         </Card>
 
@@ -226,25 +258,25 @@ const OrderDetailScreen = ({ route, navigation }) => {
             <Title style={styles.cardTitle}>Amount Details</Title>
             <View style={styles.amountRow}>
               <Text style={styles.amountLabel}>Order Total:</Text>
-              <Text style={styles.amountValue}>${(currentOrder.total_amount || 0).toFixed(2)}</Text>
+              <Text style={styles.amountValue}>₹{(currentOrder.total_amount || 0).toFixed(2)}</Text>
             </View>
             {currentOrder.delivery_charge > 0 && (
               <View style={styles.amountRow}>
                 <Text style={styles.amountLabel}>Delivery Charge:</Text>
-                <Text style={styles.amountValue}>${(currentOrder.delivery_charge || 0).toFixed(2)}</Text>
+                <Text style={styles.amountValue}>₹{(currentOrder.delivery_charge || 0).toFixed(2)}</Text>
               </View>
             )}
             {currentOrder.platform_fee > 0 && (
               <View style={styles.amountRow}>
                 <Text style={styles.amountLabel}>Platform Fee:</Text>
-                <Text style={styles.amountValue}>${(currentOrder.platform_fee || 0).toFixed(2)}</Text>
+                <Text style={styles.amountValue}>₹{(currentOrder.platform_fee || 0).toFixed(2)}</Text>
               </View>
             )}
             <View style={styles.divider} />
             <View style={styles.amountRow}>
               <Text style={styles.totalLabel}>Total Amount:</Text>
               <Text style={styles.totalValue}>
-                ${((currentOrder.total_amount || 0) + (currentOrder.delivery_charge || 0) + (currentOrder.platform_fee || 0)).toFixed(2)}
+                ₹{((currentOrder.total_amount || 0) + (currentOrder.delivery_charge || 0) + (currentOrder.platform_fee || 0)).toFixed(2)}
               </Text>
             </View>
           </Card.Content>
@@ -254,7 +286,7 @@ const OrderDetailScreen = ({ route, navigation }) => {
         <Card style={styles.card}>
           <Card.Content>
             <Title style={styles.cardTitle}>Update Status</Title>
-            {statusOptions.map((status) => (
+            {getStatusOptions().map((status) => (
               <TouchableOpacity
                 key={status.value}
                 style={[
@@ -289,7 +321,7 @@ const OrderDetailScreen = ({ route, navigation }) => {
                     <View style={styles.codCollected}>
                       <Ionicons name="checkmark-circle" size={24} color="#4CAF50" />
                       <Text style={styles.codCollectedText}>
-                        COD Collected: ${(currentOrder.cod_amount_collected || 0).toFixed(2)}
+                        COD Collected: ₹{(currentOrder.cod_amount_collected || 0).toFixed(2)}
                       </Text>
                     </View>
                     
@@ -330,7 +362,7 @@ const OrderDetailScreen = ({ route, navigation }) => {
                           disabled={submittingCOD}
                           icon="bank-transfer"
                         >
-                          {submittingCOD ? 'Submitting...' : `Submit $${(currentOrder.cod_amount_collected || 0).toFixed(2)}`}
+                          {submittingCOD ? 'Submitting...' : `Submit ₹${(currentOrder.cod_amount_collected || 0).toFixed(2)}`}
                         </Button>
                       </View>
                     )}

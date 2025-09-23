@@ -99,16 +99,16 @@ const EarningsScreen = ({ navigation }) => {
               <Text style={styles.summaryTitle}>Total Earnings</Text>
             </View>
             <Text style={styles.totalEarnings}>
-              ${earningsData?.total_earnings?.toFixed(2) || '0.00'}
+              ₹{earningsData?.total_earnings?.toFixed(2) || '0.00'}
             </Text>
             
             <View style={styles.summaryStats}>
               <View style={styles.statItem}>
-                <Text style={styles.statValue}>${earningsData?.paid_earnings?.toFixed(2) || '0.00'}</Text>
+                <Text style={styles.statValue}>₹{earningsData?.paid_earnings?.toFixed(2) || '0.00'}</Text>
                 <Text style={styles.statLabel}>Paid</Text>
               </View>
               <View style={styles.statItem}>
-                <Text style={styles.statValue}>${earningsData?.pending_earnings?.toFixed(2) || '0.00'}</Text>
+                <Text style={styles.statValue}>₹{earningsData?.pending_earnings?.toFixed(2) || '0.00'}</Text>
                 <Text style={styles.statLabel}>Pending</Text>
               </View>
               <View style={styles.statItem}>
@@ -133,7 +133,7 @@ const EarningsScreen = ({ navigation }) => {
                       <Text style={styles.earningDate}>{formatDate(earning.date)}</Text>
                     </View>
                     <View style={styles.earningAmount}>
-                      <Text style={styles.amount}>${(earning.amount || 0).toFixed(2)}</Text>
+                      <Text style={styles.amount}>₹{(earning.amount || 0).toFixed(2)}</Text>
                       <Chip
                         mode="outlined"
                         style={[

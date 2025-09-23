@@ -126,7 +126,7 @@ const DeliveryProfileScreen = ({ navigation }) => {
             <Title style={styles.cardTitle}>Delivery Statistics</Title>
             <View style={styles.statsContainer}>
               <View style={styles.statItem}>
-                <Text style={styles.statValue}>${(profile?.total_earnings || 0).toFixed(2)}</Text>
+                <Text style={styles.statValue}>₹{(profile?.total_earnings || 0).toFixed(2)}</Text>
                 <Text style={styles.statLabel}>Total Earnings</Text>
               </View>
               <View style={styles.statItem}>

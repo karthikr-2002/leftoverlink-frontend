@@ -56,14 +56,14 @@ const WalletScreen = ({ navigation }) => {
       Toast.show({
         type: 'error',
         text1: 'Minimum Amount',
-        text2: 'Minimum amount is $1.00',
+        text2: 'Minimum amount is ₹1.00',
       });
       return;
     }
 
     Alert.alert(
       'Add Money to Wallet',
-      `Are you sure you want to add $${(amountValue || 0).toFixed(2)} to your wallet?`,
+      `Are you sure you want to add ₹${(amountValue || 0).toFixed(2)} to your wallet?`,
       [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Add Money', onPress: confirmAddMoney }
@@ -83,7 +83,7 @@ const WalletScreen = ({ navigation }) => {
       Toast.show({
         type: 'success',
         text1: 'Success',
-        text2: `$${(amountValue || 0).toFixed(2)} added to wallet!`,
+        text2: `₹${(amountValue || 0).toFixed(2)} added to wallet!`,
       });
 
       // Reset form
@@ -128,7 +128,7 @@ const WalletScreen = ({ navigation }) => {
               <Text style={styles.balanceTitle}>Wallet Balance</Text>
             </View>
             <Text style={styles.balanceAmount}>
-              ${(walletData?.balance || 0).toFixed(2)}
+              ₹{(walletData?.balance || 0).toFixed(2)}
             </Text>
             <Text style={styles.balanceSubtext}>
               Available for orders and payments
@@ -147,7 +147,7 @@ const WalletScreen = ({ navigation }) => {
                   style={styles.quickAmountButton}
                   onPress={() => quickAddAmount(quickAmount)}
                 >
-                  <Text style={styles.quickAmountText}>${quickAmount}</Text>
+                  <Text style={styles.quickAmountText}>₹{quickAmount}</Text>
                 </TouchableOpacity>
               ))}
             </View>

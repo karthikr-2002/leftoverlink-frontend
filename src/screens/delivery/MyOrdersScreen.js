@@ -121,12 +121,12 @@ const MyOrdersScreen = ({ navigation }) => {
         <View style={styles.amountInfo}>
           <View style={styles.amountRow}>
             <Text style={styles.amountLabel}>Order Total:</Text>
-            <Text style={styles.amountValue}>${(item.total_amount || 0).toFixed(2)}</Text>
+            <Text style={styles.amountValue}>₹{(item.total_amount || 0).toFixed(2)}</Text>
           </View>
           {item.delivery_charge > 0 && (
             <View style={styles.amountRow}>
               <Text style={styles.amountLabel}>Delivery Charge:</Text>
-              <Text style={styles.amountValue}>${(item.delivery_charge || 0).toFixed(2)}</Text>
+              <Text style={styles.amountValue}>₹{(item.delivery_charge || 0).toFixed(2)}</Text>
             </View>
           )}
         </View>
@@ -135,11 +135,11 @@ const MyOrdersScreen = ({ navigation }) => {
           <View style={styles.codInfo}>
             <Ionicons name="cash-outline" size={16} color="#FF9800" />
             <Text style={styles.codText}>
-              COD: ${((item.total_amount || 0) + (item.delivery_charge || 0) + (item.platform_fee || 0)).toFixed(2)}
+              COD: ₹{((item.total_amount || 0) + (item.delivery_charge || 0) + (item.platform_fee || 0)).toFixed(2)}
             </Text>
             {item.cod_amount_collected > 0 && (
               <Text style={styles.collectedText}>
-                Collected: ${(item.cod_amount_collected || 0).toFixed(2)}
+                Collected: ₹{(item.cod_amount_collected || 0).toFixed(2)}
               </Text>
             )}
           </View>

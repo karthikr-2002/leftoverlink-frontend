@@ -26,7 +26,7 @@ const CODSubmissionScreen = ({ route, navigation }) => {
   const handleSubmitCOD = () => {
     Alert.alert(
       'Submit COD Payment',
-      `Are you sure you want to submit $${(order.cod_amount_collected || 0).toFixed(2)} via ${submissionMethod}?`,
+      `Are you sure you want to submit ₹${(order.cod_amount_collected || 0).toFixed(2)} via ${submissionMethod}?`,
       [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Submit', onPress: confirmSubmitCOD }
@@ -47,7 +47,7 @@ const CODSubmissionScreen = ({ route, navigation }) => {
       Toast.show({
         type: 'success',
         text1: 'COD Submitted!',
-        text2: `$${(order.cod_amount_collected || 0).toFixed(2)} submitted successfully`,
+        text2: `₹${(order.cod_amount_collected || 0).toFixed(2)} submitted successfully`,
       });
 
       // Navigate back to orders
@@ -81,7 +81,7 @@ const CODSubmissionScreen = ({ route, navigation }) => {
             </View>
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>COD Amount:</Text>
-              <Text style={styles.summaryValue}>${(order.cod_amount_collected || 0).toFixed(2)}</Text>
+              <Text style={styles.summaryValue}>₹{(order.cod_amount_collected || 0).toFixed(2)}</Text>
             </View>
           </Card.Content>
         </Card>
@@ -158,7 +158,7 @@ const CODSubmissionScreen = ({ route, navigation }) => {
           disabled={submitting}
           contentStyle={styles.buttonContent}
         >
-          {submitting ? 'Submitting...' : `Submit $${(order.cod_amount_collected || 0).toFixed(2)}`}
+          {submitting ? 'Submitting...' : `Submit ₹${(order.cod_amount_collected || 0).toFixed(2)}`}
         </Button>
       </View>
     </ScrollView>

@@ -141,7 +141,7 @@ const FoodDetailScreen = ({ route, navigation }) => {
             <Paragraph style={styles.description}>{food.description}</Paragraph>
             
             <View style={styles.priceContainer}>
-              <Text style={styles.price}>${parseFloat(food.price).toFixed(2)}</Text>
+              <Text style={styles.price}>₹{parseFloat(food.price).toFixed(2)}</Text>
               <View style={styles.availabilityContainer}>
                 <Ionicons name="restaurant-outline" size={16} color="#2E7D32" />
                 <Text style={styles.availability}>
@@ -186,7 +186,7 @@ const FoodDetailScreen = ({ route, navigation }) => {
 
             <View style={styles.totalContainer}>
               <Text style={styles.totalLabel}>Total:</Text>
-              <Text style={styles.totalAmount}>${(parseFloat(food.price) * quantity).toFixed(2)}</Text>
+              <Text style={styles.totalAmount}>₹{(parseFloat(food.price) * quantity).toFixed(2)}</Text>
             </View>
 
             <View style={styles.buttonContainer}>

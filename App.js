@@ -17,6 +17,7 @@ import { CartProvider } from './src/context/CartContext';
 // Import theme
 import { theme } from './src/styles/theme';
 
+
 const Stack = createStackNavigator();
 
 function AppNavigator() {

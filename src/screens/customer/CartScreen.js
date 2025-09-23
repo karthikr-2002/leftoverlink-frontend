@@ -183,7 +183,7 @@ const CartScreen = ({ navigation }) => {
         <View style={styles.itemHeader}>
           <View style={styles.itemInfo}>
             <Title style={styles.itemName}>{item.food_name}</Title>
-            <Paragraph style={styles.itemPrice}>${(item.food_price || 0).toFixed(2)} each</Paragraph>
+            <Paragraph style={styles.itemPrice}>₹{(item.food_price || 0).toFixed(2)} each</Paragraph>
           </View>
           <TouchableOpacity
             onPress={() => removeItem(item.food)}
@@ -218,7 +218,7 @@ const CartScreen = ({ navigation }) => {
 
         <View style={styles.itemTotal}>
           <Text style={styles.totalLabel}>Item Total:</Text>
-          <Text style={styles.totalAmount}>${(item.total_price || 0).toFixed(2)}</Text>
+          <Text style={styles.totalAmount}>₹{(item.total_price || 0).toFixed(2)}</Text>
         </View>
       </Card.Content>
     </Card>
@@ -230,14 +230,14 @@ const CartScreen = ({ navigation }) => {
         <Card.Content>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Items ({cartItems.length}):</Text>
-            <Text style={styles.summaryValue}>${(totalValue || 0).toFixed(2)}</Text>
+            <Text style={styles.summaryValue}>₹{(totalValue || 0).toFixed(2)}</Text>
           </View>
           
           <Divider style={styles.divider} />
           
           <View style={styles.summaryRow}>
             <Text style={styles.totalLabel}>Total:</Text>
-            <Text style={styles.totalValue}>${(totalValue || 0).toFixed(2)}</Text>
+            <Text style={styles.totalValue}>₹{(totalValue || 0).toFixed(2)}</Text>
           </View>
 
           <View style={styles.buttonContainer}>

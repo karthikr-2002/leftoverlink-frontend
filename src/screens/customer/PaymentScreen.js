@@ -159,19 +159,19 @@ const PaymentScreen = ({ route, navigation }) => {
           <Title style={styles.cardTitle}>Order Summary</Title>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Subtotal:</Text>
-            <Text style={styles.summaryValue}>${(checkoutData.cart_summary.subtotal || 0).toFixed(2)}</Text>
+            <Text style={styles.summaryValue}>₹{(checkoutData.cart_summary.subtotal || 0).toFixed(2)}</Text>
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Delivery Charge:</Text>
-            <Text style={styles.summaryValue}>${(checkoutData.cart_summary.delivery_charge || 0).toFixed(2)}</Text>
+            <Text style={styles.summaryValue}>₹{(checkoutData.cart_summary.delivery_charge || 0).toFixed(2)}</Text>
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Platform Fee:</Text>
-            <Text style={styles.summaryValue}>${(checkoutData.cart_summary.platform_fee || 0).toFixed(2)}</Text>
+            <Text style={styles.summaryValue}>₹{(checkoutData.cart_summary.platform_fee || 0).toFixed(2)}</Text>
           </View>
           <View style={[styles.summaryRow, styles.totalRow]}>
             <Text style={styles.totalLabel}>Total:</Text>
-            <Text style={styles.totalValue}>${(checkoutData.cart_summary.total || 0).toFixed(2)}</Text>
+            <Text style={styles.totalValue}>₹{(checkoutData.cart_summary.total || 0).toFixed(2)}</Text>
           </View>
         </Card.Content>
       </Card>
@@ -257,7 +257,7 @@ const PaymentScreen = ({ route, navigation }) => {
               </Text>
             </View>
             <Text style={styles.walletBalance}>
-              Available Balance: ${(checkoutData.wallet_balance || 0).toFixed(2)}
+              Available Balance: ₹{(checkoutData.wallet_balance || 0).toFixed(2)}
             </Text>
           </Card.Content>
         </Card>
@@ -275,7 +275,7 @@ const PaymentScreen = ({ route, navigation }) => {
               </Text>
             </View>
             <Text style={styles.codAmount}>
-              Amount to pay: ${(checkoutData.cart_summary.total || 0).toFixed(2)}
+              Amount to pay: ₹{(checkoutData.cart_summary.total || 0).toFixed(2)}
             </Text>
           </Card.Content>
         </Card>
@@ -293,7 +293,7 @@ const PaymentScreen = ({ route, navigation }) => {
       >
         {processing ? 'Processing...' : 
          paymentData.payment_method === 'cod' ? 'Place Order' : 
-         `Pay $${(checkoutData.cart_summary.total || 0).toFixed(2)}`}
+         `Pay ₹${(checkoutData.cart_summary.total || 0).toFixed(2)}`}
       </Button>
     </ScrollView>
   );

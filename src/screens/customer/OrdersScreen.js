@@ -63,6 +63,8 @@ const OrdersScreen = ({ navigation }) => {
         return '#9C27B0';
       case 'out_for_delivery':
         return '#FF5722';
+      case 'ready_for_pickup':
+        return '#FF9800';
       case 'delivered':
         return '#4CAF50';
       case 'cancelled':
@@ -82,6 +84,8 @@ const OrdersScreen = ({ navigation }) => {
         return 'restaurant-outline';
       case 'out_for_delivery':
         return 'bicycle-outline';
+      case 'ready_for_pickup':
+        return 'restaurant-outline';
       case 'delivered':
         return 'checkmark-done-outline';
       case 'cancelled':
@@ -130,7 +134,10 @@ const OrdersScreen = ({ navigation }) => {
             <Text style={styles.paymentMethod}>
               {(item.payment_method || 'cod').toUpperCase()} • {(item.payment_status || 'pending').toUpperCase()}
             </Text>
-            <Text style={styles.totalAmount}>${(item.total_amount || 0).toFixed(2)}</Text>
+            <Text style={styles.deliveryType}>
+              {(item.delivery_type || 'delivery').replace('_', ' ').toUpperCase()}
+            </Text>
+            <Text style={styles.totalAmount}>₹{(item.total_amount || 0).toFixed(2)}</Text>
           </View>
         </View>
 
@@ -146,7 +153,7 @@ const OrdersScreen = ({ navigation }) => {
         {item.delivery_charge > 0 && (
           <View style={styles.chargesInfo}>
             <Text style={styles.chargesText}>
-              Delivery: ${(item.delivery_charge || 0).toFixed(2)}
+              Delivery: ₹{(item.delivery_charge || 0).toFixed(2)}
             </Text>
           </View>
         )}
@@ -254,6 +261,12 @@ const styles = StyleSheet.create({
   paymentMethod: {
     fontSize: 12,
     color: '#666',
+    marginBottom: 2,
+  },
+  deliveryType: {
+    fontSize: 12,
+    color: '#2E7D32',
+    fontWeight: '600',
     marginBottom: 4,
   },
   totalAmount: {

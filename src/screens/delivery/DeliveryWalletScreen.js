@@ -56,14 +56,14 @@ const DeliveryWalletScreen = ({ navigation }) => {
       Toast.show({
         type: 'error',
         text1: 'Minimum Amount',
-        text2: 'Minimum amount is $1.00',
+        text2: 'Minimum amount is ₹1.00',
       });
       return;
     }
 
     Alert.alert(
       'Add Money to Wallet',
-      `Are you sure you want to add $${(amountValue || 0).toFixed(2)} to your wallet?`,
+      `Are you sure you want to add ₹${(amountValue || 0).toFixed(2)} to your wallet?`,
       [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Add Money', onPress: confirmAddMoney }
@@ -83,7 +83,7 @@ const DeliveryWalletScreen = ({ navigation }) => {
       Toast.show({
         type: 'success',
         text1: 'Success',
-        text2: `$${(amountValue || 0).toFixed(2)} added to wallet!`,
+        text2: `₹${(amountValue || 0).toFixed(2)} added to wallet!`,
       });
 
       // Reset form
@@ -120,106 +120,6 @@ const DeliveryWalletScreen = ({ navigation }) => {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.content}>
-        {/* Wallet Balance Card */}
-        <Card style={styles.balanceCard} elevation={4}>
-          <Card.Content style={styles.balanceContent}>
-            <View style={styles.balanceHeader}>
-              <Ionicons name="wallet" size={32} color="#2E7D32" />
-              <Text style={styles.balanceTitle}>Delivery Wallet</Text>
-            </View>
-            <Text style={styles.balanceAmount}>
-              ${(walletData?.balance || 0).toFixed(2)}
-            </Text>
-            <Text style={styles.balanceSubtext}>
-              Available for expenses and withdrawals
-            </Text>
-          </Card.Content>
-        </Card>
-
-        {/* Quick Add Money */}
-        <Card style={styles.card}>
-          <Card.Content>
-            <Title style={styles.cardTitle}>Quick Add Money</Title>
-            <View style={styles.quickAmounts}>
-              {[10, 25, 50, 100].map((quickAmount) => (
-                <TouchableOpacity
-                  key={quickAmount}
-                  style={styles.quickAmountButton}
-                  onPress={() => quickAddAmount(quickAmount)}
-                >
-                  <Text style={styles.quickAmountText}>${quickAmount}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </Card.Content>
-        </Card>
-
-        {/* Add Money Form */}
-        <Card style={styles.card}>
-          <Card.Content>
-            <Title style={styles.cardTitle}>Add Money to Wallet</Title>
-            
-            <TextInput
-              label="Amount"
-              value={amount}
-              onChangeText={setAmount}
-              mode="outlined"
-              keyboardType="numeric"
-              style={styles.input}
-              placeholder="Enter amount"
-              left={<TextInput.Icon icon="currency-usd" />}
-            />
-
-            <TextInput
-              label="Description (Optional)"
-              value={description}
-              onChangeText={setDescription}
-              mode="outlined"
-              style={styles.input}
-              placeholder="e.g., Fuel expenses, maintenance"
-              multiline
-              numberOfLines={2}
-            />
-
-            <Button
-              mode="contained"
-              onPress={handleAddMoney}
-              style={styles.addMoneyButton}
-              loading={addingMoney}
-              disabled={addingMoney || !amount}
-              contentStyle={styles.buttonContent}
-            >
-              {addingMoney ? 'Adding...' : 'Add Money'}
-            </Button>
-          </Card.Content>
-        </Card>
-
-        {/* Delivery Wallet Information */}
-        <Card style={styles.card}>
-          <Card.Content>
-            <Title style={styles.cardTitle}>Delivery Wallet Features</Title>
-            
-            <View style={styles.infoRow}>
-              <Ionicons name="bicycle-outline" size={20} color="#2E7D32" />
-              <Text style={styles.infoText}>Track delivery expenses</Text>
-            </View>
-            
-            <View style={styles.infoRow}>
-              <Ionicons name="cash-outline" size={20} color="#2E7D32" />
-              <Text style={styles.infoText}>Manage fuel and maintenance costs</Text>
-            </View>
-            
-            <View style={styles.infoRow}>
-              <Ionicons name="card-outline" size={20} color="#2E7D32" />
-              <Text style={styles.infoText}>Easy expense tracking</Text>
-            </View>
-            
-            <View style={styles.infoRow}>
-              <Ionicons name="analytics-outline" size={20} color="#2E7D32" />
-              <Text style={styles.infoText}>View spending analytics</Text>
-            </View>
-          </Card.Content>
-        </Card>
 
         {/* Recent Transactions */}
         <Card style={styles.card}>

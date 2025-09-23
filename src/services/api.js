@@ -3,7 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 
 // Base URL for your Django backend
 // For React Native/Expo, use your computer's IP address instead of localhost
-const BASE_URL = 'http://192.168.18.76:8000';
+const BASE_URL = 'http://192.168.220.33:8000';
 
 // Create axios instance
 const api = axios.create({
@@ -44,6 +44,7 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
 
 // Authentication API
 export const authAPI = {
@@ -138,10 +139,19 @@ export const cartAPI = {
 
 // Checkout API
 export const checkoutAPI = {
-  getCheckout: async (deliveryCharge = 0, platformFeePercentage = 5) => {
-    const response = await api.get('/checkout/', {
-      params: { delivery_charge: deliveryCharge, platform_fee_percentage: platformFeePercentage },
-    });
+  getCheckout: async (deliveryCharge = 0, deliveryType = 'delivery', latitude = null, longitude = null, platformFeePercentage = 5) => {
+    const params = { 
+      delivery_charge: deliveryCharge, 
+      delivery_type: deliveryType,
+      platform_fee_percentage: platformFeePercentage 
+    };
+    
+    if (latitude && longitude) {
+      params.latitude = latitude;
+      params.longitude = longitude;
+    }
+    
+    const response = await api.get('/checkout/', { params });
     return response.data;
   },
 

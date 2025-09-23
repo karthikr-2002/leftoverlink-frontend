@@ -94,7 +94,7 @@ const FoodListScreen = ({ navigation }) => {
               {item.description}
             </Paragraph>
             <View style={styles.foodFooter}>
-              <Text style={styles.foodPrice}>${parseFloat(item.price).toFixed(2)}</Text>
+              <Text style={styles.foodPrice}>₹{parseFloat(item.price).toFixed(2)}</Text>
               <View style={styles.quantityContainer}>
                 <Ionicons name="restaurant-outline" size={16} color="#666" />
                 <Text style={styles.quantityText}>{item.quantity} left</Text>
